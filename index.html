@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tv Series</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+
+  <style>
+    /* 🎬 Banner estilo cine */
+    header {
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      color: #fff;
+      text-align: center;
+      padding: 30px 0;
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      margin-bottom: 40px;
+      border-bottom: 4px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* 🎥 Fondo oscuro tipo sala de cine */
+    body {
+      background: radial-gradient(circle at top left, #1b2735, #090a0f);
+      color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* 💠 Contenedor principal */
+    .main-container {
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* 💠 Tabla */
+    .table-container {
+      flex: 2;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+    }
+
+    .table {
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .thead-dark {
+      background: linear-gradient(90deg, #dd2476, #ff512f);
+      border-radius: 8px;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* 💠 Estilo para los títulos de series */
+    #series td:nth-child(2) {
+      color: #ff6b6b;
+      text-decoration: underline;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      font-weight: 600;
+    }
+
+    #series td:nth-child(2):hover {
+      color: #ffa502;
+    }
+
+    /* 💠 Promedio */
+    #average-container {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #ffd166;
+      font-size: 1.1rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* 💠 Card detalle */
+    #card-container {
+      flex: 1;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+    }
+
+    #card-container .card {
+      border: none;
+      background: transparent;
+      color: #f8f9fa;
+    }
+
+    #card-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+    }
+
+    #card-container h5 {
+      color: #ffb703;
+      font-weight: 700;
+      margin-top: 15px;
+    }
+
+    #card-container p {
+      color: #f1f1f1;
+    }
+
+    #card-container a {
+      color: #ffd166;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    #card-container a:hover {
+      text-decoration: underline;
+      color: #ff6b6b;
+    }
+
+    /* ✨ Animación sutil al aparecer la tarjeta */
+    #card-container .card {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 💠 Responsivo */
+    @media (max-width: 992px) {
+      .main-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .table-container, #card-container {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Banner -->
+  <header>🎬 TV Series</header>
+
+  <div class="container mt-4">
+    <div class="main-container">
+      <!-- Tabla -->
+      <div class="table-container">
+        <table class="table table-striped table-hover">
+          <thead class="thead-dark">
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Channel</th>
+              <th>Seasons</th>
+            </tr>
+          </thead>
+          <tbody id="series"></tbody>
+        </table>
+        <div id="average-container"></div>
+      </div>
+
+      <!-- Detalle -->
+      <div class="col-md-4 d-flex justify-content-center align-items-start">
+        <div id="card-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts TypeScript compilados -->
+  <script type="module" src="./serie.js"></script>
+  <script type="module" src="./dataSeries.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
